@@ -45,8 +45,8 @@ func ParseFile(fContent string) ([]DayRecord, error) {
 			return nil, fmt.Errorf("err: %s %d\n", "empty clock out time on line", i+1)
 		}
 
-		dateTimeStrIn := fmt.Sprintf("%s %s", date, in)
-		dateTimeStrOut := fmt.Sprintf("%s %s", date, out)
+		dateTimeStrIn := strings.TrimSpace(fmt.Sprintf("%s %s", date, in))
+		dateTimeStrOut := strings.TrimSpace(fmt.Sprintf("%s %s", date, out))
 
 		tIn, err := time.Parse("2006.1.2. 15:04", dateTimeStrIn)
 		if err != nil {
@@ -54,7 +54,7 @@ func ParseFile(fContent string) ([]DayRecord, error) {
 		}
 		tOut, err := time.Parse("2006.1.2. 15:04", dateTimeStrOut)
 		if err != nil {
-			return nil, fmt.Errorf("err: %s %d\n", "failed to parse datetime 'out' on line", i+1)
+			return nil, fmt.Errorf("err: %s %d; %v\n", "failed to parse datetime 'out' on line", i+1, err)
 		}
 
 		dayRec.In = tIn
